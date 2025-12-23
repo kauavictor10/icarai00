@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Paradiso - Loteamento residencial de alto padrão em Icaraí de Amontada"
+    />
+    <title>Paradiso - Icaraí de Amontada | RE/MAX Seu Imóvel</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ========================================
+         RESET & BASE
+         ======================================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --gold-primary: #b8860b;
+        --gold-secondary: #c9a961;
+        --gold-dark: #9a7209;
+        --gold-light: #daa520;
+        --cyan-primary: #00acc1;
+        --cyan-dark: #008fa1;
+        --text-dark: #333;
+        --text-medium: #555;
+        --text-light: #666;
+        --text-muted: #999;
+        --bg-light: #fafafa;
+        --white: #ffffff;
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 5px 20px rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.2);
+        --shadow-xl: 0 15px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        color: var(--text-dark);
+        overflow-x: hidden;
+        background: var(--white);
+        line-height: 1.6;
+      }
+
+      /* ========================================
+         HEADER
+         ======================================== */
+      .header {
+        background: var(--white);
+        padding: 15px 8%;
+        box-shadow: var(--shadow-sm);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        text-align: center;
+      }
+
+      .header-logo {
+        height: 60px;
+        display: inline-block;
+      }
+
+      /* ========================================
+         HERO SECTION
+         ======================================== */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        background-image: url("banner/banner1.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 80px 8%;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 1;
+      }
+
+      .hero-logo-container {
+        position: absolute;
+        left: 10%;
+        top: 50%;
+        transform: translateY(-50%);
+        max-width: 450px;
+        z-index: 2;
+      }
+
+      .hero-logo {
+        width: 100%;
+        display: block;
+        filter: brightness(1.5) contrast(1.2);
+      }
+
+      .hero-form-wrapper {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 380px;
+      }
+
+      .hero-form-title {
+        color: var(--white);
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 20px;
+        line-height: 1.4;
+        text-transform: uppercase;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+      }
+
+      .hero-form {
+        background: var(--gold-primary);
+        padding: 25px 30px;
+        border-radius: 28px;
+        box-shadow: var(--shadow-xl);
+      }
+
+      .hero-form input {
+        width: 100%;
+        padding: 14px 18px;
+        border-radius: 12px;
+        border: none;
+        font-size: 15px;
+        font-family: "Montserrat", sans-serif;
+        margin-bottom: 16px;
+        transition: all 0.3s ease;
+      }
+
+      .hero-form input:focus {
+        outline: 3px solid var(--gold-secondary);
+        transform: scale(1.02);
+      }
+
+      .hero-form input::placeholder {
+        color: #aaa;
+      }
+
+      .hero-form-button {
+        width: 100%;
+        padding: 16px;
+        margin-top: 10px;
+        background: var(--gold-primary);
+        color: var(--white);
+        border: none;
+        border-radius: 24px;
+        font-size: 17px;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        transition: all 0.3s ease;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      .hero-form-button:hover {
+        background: var(--gold-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      }
+
+      .hero-form-button:active {
+        transform: translateY(-1px);
+      }
+
+      /* ========================================
+         NAVIGATION MENU
+         ======================================== */
+      .nav-menu {
+        background: linear-gradient(
+          90deg,
+          var(--gold-secondary),
+          var(--gold-primary),
+          var(--gold-secondary)
+        );
+        padding: 25px 8%;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+
+      .nav-menu button {
+        background: var(--gold-primary);
+        color: var(--white);
+        border: none;
+        padding: 16px 45px;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        font-family: "Montserrat", sans-serif;
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-menu button:hover {
+        background: var(--gold-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .nav-menu button:active {
+        transform: translateY(-1px);
+      }
+
+      /* ========================================
+         SECTION TITLES (REUSABLE)
+         ======================================== */
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title h2 {
+        font-size: 48px;
+        font-weight: 800;
+        color: var(--gold-primary);
+        text-transform: uppercase;
+        position: relative;
+        display: inline-block;
+        letter-spacing: 2px;
+      }
+
+      .section-title h2::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--gold-primary);
+        border-radius: 2px;
+      }
+
+      /* ========================================
+         SOBRE SECTION
+         ======================================== */
+      .section-sobre {
+        background: var(--bg-light);
+        padding: 100px 8%;
+      }
+
+      .sobre-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+
+      .sobre-content h2 {
+        font-size: 52px;
+        font-weight: 800;
+        color: var(--gold-primary);
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .sobre-content p {
+        font-size: 18px;
+        color: var(--text-medium);
+        line-height: 1.9;
+        text-align: justify;
+      }
+
+      .sobre-content .highlight {
+        color: var(--gold-primary);
+        font-weight: 700;
+      }
+
+      .sobre-map img {
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: var(--shadow-lg);
+        display: block;
+      }
+
+      /* ========================================
+         PEEK SECTION (PARALLAX)
+         ======================================== */
+      .section-peek {
+        position: relative;
+        height: 250px;
+        overflow: hidden;
+        background: var(--white);
+      }
+
+      .peek-bg {
+        position: absolute;
+        inset: -40px 0;
+        background-image: url("banner/banner1.png");
+        background-size: cover;
+        background-position: center;
+        transform: translate3d(0, 0, 0) scale(1.15);
+        will-change: transform;
+      }
+
+      /* ========================================
+         DETALHES SECTION
+         ======================================== */
+      .section-detalhes {
+        background: var(--white);
+        padding: 100px 8%;
+      }
+
+      .detalhes-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .detalhes-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        margin-bottom: 60px;
+      }
+
+      .detail-card {
+        background: linear-gradient(
+          135deg,
+          var(--gold-primary),
+          var(--gold-light)
+        );
+        color: var(--white);
+        padding: 35px 25px;
+        border-radius: 18px;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+        transition: all 0.3s ease;
+      }
+
+      .detail-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(184, 134, 11, 0.4);
+      }
+
+      .detail-card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .detail-card p {
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .detalhes-image {
+        width: 100%;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        aspect-ratio: 16 / 9;
+      }
+
+      .detalhes-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* ========================================
+         POR QUE COMPRAR SECTION
+         ======================================== */
+      .section-comprar {
+        background: var(--bg-light);
+        padding: 100px 8%;
+      }
+
+      .comprar-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .comprar-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+
+      .comprar-card {
+        background: linear-gradient(
+          135deg,
+          var(--gold-primary),
+          var(--gold-light)
+        );
+        color: var(--white);
+        padding: 40px 35px;
+        border-radius: 18px;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+        transition: all 0.3s ease;
+      }
+
+      .comprar-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(184, 134, 11, 0.4);
+      }
+
+      .comprar-card h3 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        letter-spacing: 0.5px;
+      }
+
+      .comprar-card p {
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      /* ========================================
+         GALERIA SECTION
+         ======================================== */
+      .section-galeria {
+        background: var(--white);
+        padding: 100px 8%;
+      }
+
+      .galeria-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .galeria-slider {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        background: #000;
+        aspect-ratio: 16 / 9;
+      }
+
+      .galeria-track {
+        display: flex;
+        height: 100%;
+        transition: transform 0.5s ease;
+        will-change: transform;
+      }
+
+      .galeria-item {
+        min-width: 100%;
+        height: 100%;
+        flex-shrink: 0;
+      }
+
+      .galeria-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .slider-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(184, 134, 11, 0.9);
+        color: var(--white);
+        font-size: 32px;
+        font-weight: bold;
+        cursor: pointer;
+        user-select: none;
+        z-index: 10;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .slider-arrow:hover {
+        background: var(--gold-dark);
+        transform: translateY(-50%) scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      .slider-arrow:active {
+        transform: translateY(-50%) scale(1.05);
+      }
+
+      .slider-arrow.left {
+        left: 20px;
+      }
+
+      .slider-arrow.right {
+        right: 20px;
+      }
+
+      /* ========================================
+         LOCALIZAÇÃO SECTION
+         ======================================== */
+      .section-localizacao {
+        background: var(--bg-light);
+        padding: 100px 8%;
+      }
+
+      .localizacao-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .map-container {
+        width: 100%;
+        height: 500px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        background: var(--white);
+      }
+
+      .map-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
+
+      /* ========================================
+         CONTATO SECTION
+         ======================================== */
+      .section-contato {
+        background: linear-gradient(
+          135deg,
+          var(--gold-secondary),
+          var(--gold-primary)
+        );
+        padding: 100px 8%;
+      }
+
+      .contato-container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .contato-text {
+        text-align: center;
+        color: var(--white);
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 50px;
+        line-height: 1.6;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .contato-form {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .contato-form input {
+        width: 100%;
+        padding: 18px 25px;
+        border: none;
+        border-radius: 50px;
+        font-size: 16px;
+        font-family: "Montserrat", sans-serif;
+        margin-bottom: 18px;
+        transition: all 0.3s ease;
+      }
+
+      .contato-form input:focus {
+        outline: 3px solid var(--white);
+        transform: scale(1.02);
+      }
+
+      .contato-form input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .contato-form button {
+        width: 100%;
+        max-width: 300px;
+        padding: 18px;
+        background: var(--gold-primary);
+        color: var(--white);
+        border: none;
+        border-radius: 50px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: block;
+        margin: 20px auto 0;
+        text-transform: uppercase;
+        font-family: "Montserrat", sans-serif;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .contato-form button:hover {
+        background: var(--gold-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+      }
+
+      .contato-form button:active {
+        transform: translateY(-1px);
+      }
+
+      /* ========================================
+         FOOTER
+         ======================================== */
+      .footer {
+        background: var(--white);
+        padding: 60px 8% 40px;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      .footer-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .footer-divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--cyan-primary),
+          transparent
+        );
+        margin: 0 0 40px 0;
+      }
+
+      .footer-logo {
+        margin-bottom: 25px;
+      }
+
+      .footer-logo img {
+        height: 80px;
+        display: inline-block;
+      }
+
+      .footer-company {
+        margin-bottom: 30px;
+      }
+
+      .footer-company h4 {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 10px;
+      }
+
+      .footer-company p {
+        font-size: 15px;
+        color: var(--text-light);
+        line-height: 1.7;
+        margin: 5px 0;
+      }
+
+      .footer-legal {
+        margin-top: 30px;
+      }
+
+      .footer-legal p {
+        font-size: 14px;
+        color: var(--text-muted);
+        font-style: italic;
+        margin-bottom: 20px;
+      }
+
+      .btn-termos {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 35px;
+        border-radius: 50px;
+        background: var(--cyan-primary);
+        color: var(--white);
+        font-weight: 600;
+        font-size: 16px;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(0, 172, 193, 0.3);
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .btn-termos:hover {
+        background: var(--cyan-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(0, 172, 193, 0.4);
+      }
+
+      .btn-termos:active {
+        transform: translateY(-1px);
+      }
+
+      /* ========================================
+         WHATSAPP FLOAT BUTTON
+         ======================================== */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #25d366, #128c7e);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        cursor: pointer;
+        z-index: 1000;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+        50% {
+          box-shadow: 0 8px 35px rgba(37, 211, 102, 0.6);
+        }
+      }
+
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.6);
+      }
+
+      .whatsapp-float:active {
+        transform: scale(1.05);
+      }
+
+      .whatsapp-float svg {
+        width: 40px;
+        height: 40px;
+        fill: var(--white);
+      }
+
+      /* ========================================
+         RESPONSIVE DESIGN
+         ======================================== */
+      @media (max-width: 1200px) {
+        .hero {
+          flex-direction: column;
+          justify-content: center;
+          padding: 80px 5%;
+        }
+
+        .hero-logo-container {
+          position: static;
+          transform: none;
+          margin-bottom: 40px;
+          max-width: 260px;
+        }
+
+        .hero-form-wrapper {
+          max-width: 400px;
+        }
+
+        .sobre-container {
+          grid-template-columns: 1fr;
+          gap: 50px;
+        }
+
+        .detalhes-cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .comprar-cards {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .section-title h2 {
+          font-size: 36px;
+        }
+
+        .nav-menu {
+          padding: 20px 5%;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 15px;
+        }
+
+        .nav-menu button {
+          width: 100%;
+          padding: 14px 20px;
+          font-size: 16px;
+        }
+
+        .hero-form-title {
+          font-size: 18px;
+        }
+
+        .sobre-content h2 {
+          font-size: 38px;
+        }
+
+        .detalhes-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .slider-arrow {
+          width: 48px;
+          height: 48px;
+          font-size: 28px;
+        }
+
+        .slider-arrow.left {
+          left: 10px;
+        }
+
+        .slider-arrow.right {
+          right: 10px;
+        }
+
+        .contato-text {
+          font-size: 22px;
+        }
+
+        .map-container {
+          height: 380px;
+        }
+
+        .section-peek {
+          height: 200px;
+        }
+
+        .peek-bg {
+          inset: -50px 0;
+          transform: translate3d(0, 0, 0) scale(1.2);
+        }
+
+        .whatsapp-float {
+          width: 60px;
+          height: 60px;
+          bottom: 20px;
+          right: 20px;
+        }
+
+        .whatsapp-float svg {
+          width: 32px;
+          height: 32px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header-logo {
+          height: 50px;
+        }
+
+        .hero {
+          padding: 60px 5%;
+        }
+
+        .section-title h2 {
+          font-size: 28px;
+        }
+
+        .nav-menu {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-menu button {
+          font-size: 15px;
+          padding: 12px 20px;
+        }
+
+        .hero-form {
+          padding: 20px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ========================================
+         HEADER
+         ======================================== -->
+    <header class="header">
+      <img src="logo/logo.png" alt="RE/MAX Seu Imóvel" class="header-logo" />
+    </header>
+
+    <!-- ========================================
+         HERO SECTION
+         ======================================== -->
+    <section class="hero">
+      <div class="hero-logo-container">
+        <img src="logo/logo1.png" alt="Paradiso Logo" class="hero-logo" />
+      </div>
+
+      <div class="hero-form-wrapper">
+        <h2 class="hero-form-title">
+          Cadastre-se e receba todas as informações sobre nosso empreendimento!
+        </h2>
+
+        <form class="hero-form" id="heroForm">
+          <input
+            type="text"
+            name="nome"
+            placeholder="* Nome"
+            required
+            aria-label="Nome"
+          />
+          <input
+            type="email"
+            name="email"
+            placeholder="* E-mail"
+            required
+            aria-label="E-mail"
+          />
+          <input
+            type="tel"
+            name="telefone"
+            placeholder="* Telefone"
+            required
+            aria-label="Telefone"
+          />
+          <button type="submit" class="hero-form-button">Enviar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================
+         NAVIGATION MENU
+         ======================================== -->
+    <nav class="nav-menu" aria-label="Menu principal">
+      <button onclick="scrollToSection('detalhes')">Detalhes</button>
+      <button onclick="scrollToSection('galeria')">Galeria</button>
+      <button onclick="scrollToSection('endereco')">Endereço</button>
+      <button onclick="scrollToSection('contato')">Contato</button>
+    </nav>
+
+    <!-- ========================================
+         SOBRE SECTION
+         ======================================== -->
+    <section class="section-sobre" aria-labelledby="sobre-title">
+      <div class="sobre-container">
+        <div class="sobre-content">
+          <h2 id="sobre-title">PARADISO</h2>
+          <p>
+            O <span class="highlight">Paradiso</span> é um loteamento
+            residencial de alto padrão que reúne
+            <span class="highlight">segurança, conforto e beleza</span>. Cercado
+            de natureza e paisagens naturais, seu novo destino vai ser o cenário
+            perfeito para construir seus melhores sonhos. O Paradiso é mais do
+            que um lugar para morar; é um local para celebrar sua autenticidade
+            e apreciar a beleza do entorno.
+          </p>
+        </div>
+
+        <div class="sobre-map">
+          <img src="localizaçao.png" alt="Mapa de localização do Paradiso" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         PEEK SECTION (PARALLAX)
+         ======================================== -->
+    <section class="section-peek" aria-hidden="true">
+      <div class="peek-bg" id="peekBg"></div>
+    </section>
+
+    <!-- ========================================
+         DETALHES SECTION
+         ======================================== -->
+    <section
+      class="section-detalhes"
+      id="detalhes"
+      aria-labelledby="detalhes-title"
+    >
+      <div class="detalhes-container">
+        <div class="section-title">
+          <h2 id="detalhes-title">DETALHES</h2>
+        </div>
+
+        <div class="detalhes-cards">
+          <div class="detail-card">
+            <h3>Terreno</h3>
+            <p>15,57 hectares</p>
+          </div>
+          <div class="detail-card">
+            <h3>Número de Lotes</h3>
+            <p>284</p>
+          </div>
+          <div class="detail-card">
+            <h3>Lotes m²</h3>
+            <p>450 m²</p>
+          </div>
+          <div class="detail-card">
+            <h3>Localização</h3>
+            <p>Icaraizinho de Amontada<br />Às margens da CE 176</p>
+          </div>
+        </div>
+
+        <div class="detalhes-image">
+          <img
+            src="vista da areaaaaaa.png"
+            alt="Vista aérea do empreendimento"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         POR QUE COMPRAR SECTION
+         ======================================== -->
+    <section class="section-comprar" aria-labelledby="comprar-title">
+      <div class="comprar-container">
+        <div class="section-title">
+          <h2 id="comprar-title">POR QUE COMPRAR NA PLANTA?</h2>
+        </div>
+
+        <div class="comprar-cards">
+          <div class="comprar-card">
+            <h3>Valorização Garantida</h3>
+            <p>Invista agora e colha os frutos da valorização do imóvel.</p>
+          </div>
+          <div class="comprar-card">
+            <h3>Personalização Exclusiva</h3>
+            <p>Ótimas opções de customização para seu projeto.</p>
+          </div>
+          <div class="comprar-card">
+            <h3>Condições Especiais</h3>
+            <p>
+              Ofertas exclusivas para quem embarcar nesta jornada desde o
+              início.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         GALERIA SECTION
+         ======================================== -->
+    <section
+      class="section-galeria"
+      id="galeria"
+      aria-labelledby="galeria-title"
+    >
+      <div class="galeria-container">
+        <div class="section-title">
+          <h2 id="galeria-title">GALERIA</h2>
+        </div>
+
+        <div class="galeria-slider" aria-label="Galeria de imagens">
+          <div class="galeria-track" id="galeriaTrack">
+            <div class="galeria-item">
+              <img src="vista da areaaaaaa.png" alt="Vista panorâmica 1" />
+            </div>
+            <div class="galeria-item">
+              <img src="area2.png" alt="Vista panorâmica 2" />
+            </div>
+            <div class="galeria-item">
+              <img src="area3.png" alt="Vista panorâmica 3" />
+            </div>
+          </div>
+          <button
+            class="slider-arrow left"
+            aria-label="Imagem anterior"
+            id="prevBtn"
+          >
+            ‹
+          </button>
+          <button
+            class="slider-arrow right"
+            aria-label="Próxima imagem"
+            id="nextBtn"
+          >
+            ›
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         LOCALIZAÇÃO SECTION
+         ======================================== -->
+    <section
+      class="section-localizacao"
+      id="endereco"
+      aria-labelledby="localizacao-title"
+    >
+      <div class="localizacao-container">
+        <div class="section-title">
+          <h2 id="localizacao-title">LOCALIZAÇÃO</h2>
+        </div>
+
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps?q=Paradiso+Icaraí,+CE-176,+KM+07,+Icaraí,+Amontada+-+CE&output=embed"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa de localização do Paradiso"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================
+         CONTATO SECTION
+         ======================================== -->
+    <section
+      class="section-contato"
+      id="contato"
+      aria-labelledby="contato-title"
+    >
+      <div class="contato-container">
+        <p class="contato-text" id="contato-title">
+          Este é o momento de tornar seu sonho uma realidade! Entre em contato
+          para descobrir todos os detalhes do seu futuro lar.
+        </p>
+
+        <form class="contato-form" id="contatoForm">
+          <input
+            type="text"
+            name="nome"
+            placeholder="* Nome"
+            required
+            aria-label="Nome"
+          />
+          <input
+            type="email"
+            name="email"
+            placeholder="* E-mail"
+            required
+            aria-label="E-mail"
+          />
+          <input
+            type="tel"
+            name="telefone"
+            placeholder="* Telefone"
+            required
+            aria-label="Telefone"
+          />
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================
+         FOOTER
+         ======================================== -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-divider"></div>
+
+        <div class="footer-logo">
+          <img src="logo/logo.png" alt="RE/MAX Seu Imóvel" />
+        </div>
+
+        <div class="footer-company">
+          <h4>RE/MAX Seu Imóvel</h4>
+          <p>Avenida Washington Soares, 8660 B</p>
+          <p>Messejana, Fortaleza - CE, 60841-032</p>
+        </div>
+
+        <div class="footer-legal">
+          <p>Copyright © Remax Seu Imóvel – Todos os direitos reservados.</p>
+          <a
+            href="https://web.seuimovel.com.br/termos-e-politicas"
+            class="btn-termos"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Acessar termos e políticas
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ========================================
+         WHATSAPP FLOAT BUTTON
+         ======================================== -->
+    <a
+      href="https://wa.me/558598118888"
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contato via WhatsApp"
+    >
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path
+          d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 8.188-2.113c2.35 1.312 5.019 2.113 7.812 2.113 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.5c-2.547 0-5.043-0.725-7.2-2.1l-0.518-0.3-5.362 1.387 1.4-5.213-0.337-0.55c-1.512-2.238-2.313-4.838-2.313-7.537 0-7.45 6.05-13.5 13.5-13.5s13.5 6.05 13.5 13.5-6.05 13.5-13.5 13.5zM22.988 19.35c-0.387-0.2-2.3-1.137-2.662-1.262-0.363-0.138-0.625-0.2-0.887 0.2s-1.025 1.262-1.25 1.525c-0.237 0.262-0.462 0.3-0.85 0.1s-1.65-0.612-3.137-1.938c-1.163-1.037-1.95-2.325-2.175-2.713-0.225-0.387-0.025-0.6 0.175-0.787 0.175-0.175 0.387-0.463 0.575-0.688 0.2-0.225 0.263-0.387 0.4-0.637 0.137-0.263 0.063-0.488-0.038-0.688s-0.887-2.137-1.213-2.925c-0.325-0.775-0.65-0.663-0.887-0.675-0.225-0.012-0.487-0.012-0.75-0.012s-0.7 0.1-1.063 0.488c-0.363 0.387-1.387 1.35-1.387 3.3s1.413 3.825 1.613 4.088c0.2 0.262 2.8 4.275 6.788 5.988 0.95 0.412 1.688 0.65 2.263 0.837 0.95 0.3 1.813 0.262 2.5 0.162 0.762-0.112 2.3-0.937 2.625-1.85 0.325-0.912 0.325-1.688 0.225-1.85-0.087-0.175-0.35-0.275-0.737-0.475z"
+        />
+      </svg>
+    </a>
+
+    <!-- ========================================
+         JAVASCRIPT
+         ======================================== -->
+    <script>
+      // ==========================================
+      // SMOOTH SCROLL
+      // ==========================================
+      function scrollToSection(id) {
+        const element = document.getElementById(id);
+        if (element) {
+          const headerHeight = document.querySelector(".header").offsetHeight;
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition =
+            elementPosition + window.pageYOffset - headerHeight;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth",
+          });
+        }
+      }
+
+      // ==========================================
+      // FORM SUBMISSIONS
+      // ==========================================
+      document
+        .getElementById("heroForm")
+        ?.addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert("Obrigado pelo seu interesse! Entraremos em contato em breve.");
+          this.reset();
+        });
+
+      document
+        .getElementById("contatoForm")
+        ?.addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert("Mensagem enviada com sucesso! Entraremos em contato.");
+          this.reset();
+        });
+
+      // ==========================================
+      // GALLERY SLIDER
+      // ==========================================
+      (function initGallery() {
+        const track = document.getElementById("galeriaTrack");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        if (!track || !prevBtn || !nextBtn) return;
+
+        const items = Array.from(track.querySelectorAll(".galeria-item"));
+        let currentIndex = 0;
+
+        function updateSlider() {
+          track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        nextBtn.addEventListener("click", () => {
+          currentIndex = (currentIndex + 1) % items.length;
+          updateSlider();
+        });
+
+        prevBtn.addEventListener("click", () => {
+          currentIndex = (currentIndex - 1 + items.length) % items.length;
+          updateSlider();
+        });
+
+        // Touch/Swipe support
+        let touchStartX = null;
+
+        track.parentElement.addEventListener(
+          "touchstart",
+          (e) => {
+            touchStartX = e.touches[0].clientX;
+          },
+          { passive: true }
+        );
+
+        track.parentElement.addEventListener(
+          "touchend",
+          (e) => {
+            if (touchStartX === null) return;
+            const touchEndX = e.changedTouches[0].clientX;
+            const diff = touchEndX - touchStartX;
+
+            if (Math.abs(diff) > 50) {
+              if (diff < 0) {
+                currentIndex = (currentIndex + 1) % items.length;
+              } else {
+                currentIndex = (currentIndex - 1 + items.length) % items.length;
+              }
+              updateSlider();
+            }
+            touchStartX = null;
+          },
+          { passive: true }
+        );
+
+        // Auto-play (optional)
+        setInterval(() => {
+          currentIndex = (currentIndex + 1) % items.length;
+          updateSlider();
+        }, 5000);
+      })();
+
+      // ==========================================
+      // PARALLAX EFFECT FOR PEEK SECTION
+      // ==========================================
+      (function initParallax() {
+        const section = document.querySelector(".section-peek");
+        const bg = document.getElementById("peekBg");
+
+        if (!section || !bg) return;
+
+        let ticking = false;
+
+        function clamp(value, min, max) {
+          return Math.max(min, Math.min(max, value));
+        }
+
+        function updateParallax() {
+          ticking = false;
+
+          const rect = section.getBoundingClientRect();
+          const viewportHeight = window.innerHeight || 800;
+          const progress = clamp(
+            (viewportHeight - rect.top) / (viewportHeight + rect.height),
+            0,
+            1
+          );
+
+          const movement = (progress - 0.5) * 60;
+          bg.style.transform = `translate3d(0, ${movement}px, 0) scale(1.15)`;
+        }
+
+        function onScroll() {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateParallax);
+          }
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+
+        // Initial render
+        onScroll();
+      })();
+    </script>
+  </body>
+</html>
